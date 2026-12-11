@@ -84,3 +84,27 @@ GOOD TO KNOW
 - The news items already written in assets/js/events-data.js still show on the website.
   New events should go through the form.
 - Everything here is free: Google Forms, Sheets, Drive and Apps Script.
+
+
+PROJECTS ON THE PROJECTS PAGE (one time, about 10 minutes)
+==========================================================
+After this, the team adds, edits, hides or reorders projects in "What We Do" without code.
+1. In the script, click + next to Files > Script. Name it  Projects
+   Paste everything from _setup/Projects.gs and press Ctrl+S.
+2. In the first file (Code.gs), find the line
+       if (e && e.parameter && e.parameter.notes) return notesFeed_();
+   and add this line right under it:
+       if (e && e.parameter && e.parameter.projects) return projectsFeed_();
+   Save.
+3. Choose  setupProjects  in the function dropdown and click Run. Allow the permissions.
+   This creates the "CFH: Add a project" form and a "Projects" tab with the
+   7 projects already on the website. The log shows the two form links.
+4. Add the photo question by hand: open the "Edit the project form questions" link,
+   add a File upload question titled exactly  Project photo
+   (Image only, maximum 1 file, 10 MB). Click Publish if you see it.
+5. Deploy > Manage deployments > pencil > Version: New version > Deploy.
+
+Adding a project: fill in the project form. It shows at the end of the page,
+or at the position typed in "Position on the page".
+Changing the order: change the numbers in the "order" column (1 = first).
+Hiding a project: choose yes in the "hidden" column. Clear it to show it again.
